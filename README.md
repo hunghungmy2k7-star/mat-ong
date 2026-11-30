@@ -13,6 +13,12 @@ matong/
 ## Yêu cầu
 - Node.js **22.5 trở lên** (dùng SQLite có sẵn trong Node).
 
+## Chạy trên máy Windows (đơn giản nhất)
+1. Cài Node.js (bản LTS, nodejs.org) và Git (git-scm.com).
+2. `git clone https://github.com/hunghungmy2k7-star/mat-ong.git`
+3. Bấm đúp `cap-nhat-mat-ong.bat` (lần đầu: cài đặt; các lần sau: cập nhật bản mới).
+4. Bấm đúp `chay-mat-ong.bat` → web mở ở http://localhost:4000. Đóng cửa sổ đen = tắt web.
+
 ## Chạy khi phát triển
 ```bash
 cd server && npm install && npm run dev      # API: http://localhost:4000
