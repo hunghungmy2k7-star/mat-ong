@@ -3,9 +3,10 @@ import { requireAuth, publicUser } from './auth.js';
 import { vnDay } from './time.js';
 
 // Xu thưởng cho mỗi câu đúng, theo dạng bài (giống site mẫu)
-export const REWARD = { flashcard: 50, quiz: 100, match: 100, typing: 100, listening: 150, mixed: 200, srs: 100, translate: 200, sentence: 200, flappy: 200, meteor: 200 };
+export const REWARD = { flashcard: 50, quiz: 100, match: 100, typing: 100, listening: 150, mixed: 200, srs: 100, translate: 200, sentence: 200, flappy: 200, meteor: 200, truefalse: 200, listenpick: 200, spell: 200, balloon: 200, memory: 200 };
 export const MODE_LABEL = {
   flashcard: 'Flashcard', quiz: 'Trắc nghiệm', match: 'Nối từ với nghĩa', typing: 'Gõ từ vựng', listening: 'Nghe viết', mixed: 'Luyện tập Hỗn hợp', srs: 'Ôn tập SRS', translate: 'Dịch câu', sentence: 'Luyện đặt câu', flappy: 'Chim Chăm Chỉ', meteor: 'Bắn thiên thạch',
+  truefalse: 'Đúng hay Sai', listenpick: 'Nghe và chọn', spell: 'Xếp chữ cái', balloon: 'Bắn bóng bay', memory: 'Lật thẻ trí nhớ',
 };
 
 // Lịch ôn SRS: Lv1 +1 ngày, Lv2 +3, Lv3 +7, Lv4 +14, Lv5 = đã thuộc (không còn lịch, trừ khi đặt chu kỳ Lv5)

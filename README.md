@@ -97,5 +97,6 @@ pip install playwright && bash scripts/run_all_e2e.sh   # 11 bộ: vocab, practi
       tiến độ + heatmap từng học sinh, sửa tên, xóa học sinh, rời lớp
 - [x] AI (Claude): thêm từ theo chủ đề / đọc hiểu (bôi đen) / ảnh (OCR) → duyệt trong bảng "Thêm nhiều từ"; chấm câu; dịch câu ví dụ
 - [x] Game đặc biệt: Dịch câu, Luyện đặt câu (AI chấm), Chim Chăm Chỉ (canvas), Bắn thiên thạch (canvas)
+- [x] Trò chơi chạm cho bé (không gõ chữ): Đúng hay Sai, Nghe và chọn, Bắn bóng bay, Lật thẻ trí nhớ, Xếp chữ cái
 - [x] Nhắc học mỗi ngày bằng Web Push (service worker, gửi thử, mở thẳng Ôn tập SRS) · đếm ngược ngày thi trên Header
 - [x] Trang giới thiệu "/", Điều khoản sử dụng, Chính sách quyền riêng tư, trang 404, xóa tài khoản trong Hồ sơ

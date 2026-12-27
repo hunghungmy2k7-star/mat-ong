@@ -7,6 +7,12 @@ const GAMES = {
   sentence: lazy(() => import('./SentenceGame')),
   flappy: lazy(() => import('./FlappyGame')),
   meteor: lazy(() => import('./MeteorGame')),
+  // Trò chơi chạm cho bé (không cần gõ chữ)
+  truefalse: lazy(() => import('./kids/TrueFalseGame')),
+  listenpick: lazy(() => import('./kids/ListenPickGame')),
+  spell: lazy(() => import('./kids/SpellGame')),
+  balloon: lazy(() => import('./kids/BalloonGame')),
+  memory: lazy(() => import('./kids/MemoryGame')),
 };
 
 const WRAPPED = {};

@@ -24,7 +24,7 @@ const MODES = [
   { key: 'listening', title: 'Nghe viết', desc: 'Nghe phát âm và viết từ', icon: FiHeadphones, grad: 'linear(135deg, #00B4D8 0%, #0077B6 100%)', min: 1 },
   { key: 'special', title: 'Đặc biệt', desc: 'Hỗn hợp trắc nghiệm, nghe viết, gõ từ', icon: FiShuffle, grad: 'linear(135deg, #F093FB 0%, #F5576C 100%)', hot: true, reward: REWARD.mixed },
 ];
-const MODE_ICON = { flashcard: ['F', '#F3E8FF', '#7C3AED'], quiz: ['Q', '#FFEDD5', '#EA580C'], match: ['N', '#E0F2FE', '#0284C7'], typing: ['T', '#C6F6D5', '#23AC38'], listening: ['L', '#CFFAFE', '#0E7490'], mixed: ['H', '#FCE7F3', '#DB2777'], translate: ['D', '#E0E7FF', '#4F46E5'], sentence: ['C', '#FEF3C7', '#B45309'], flappy: ['🐝', '#E0F2FE', '#0369A1'], meteor: ['🚀', '#EDE9FE', '#6D28D9'] };
+const MODE_ICON = { flashcard: ['F', '#F3E8FF', '#7C3AED'], quiz: ['Q', '#FFEDD5', '#EA580C'], match: ['N', '#E0F2FE', '#0284C7'], typing: ['T', '#C6F6D5', '#23AC38'], listening: ['L', '#CFFAFE', '#0E7490'], mixed: ['H', '#FCE7F3', '#DB2777'], translate: ['D', '#E0E7FF', '#4F46E5'], sentence: ['C', '#FEF3C7', '#B45309'], flappy: ['🐝', '#E0F2FE', '#0369A1'], meteor: ['🚀', '#EDE9FE', '#6D28D9'], truefalse: ['✅', '#DCFCE7', '#15803D'], listenpick: ['🎧', '#E0F2FE', '#0369A1'], balloon: ['🎈', '#FEE2E2', '#B91C1C'], memory: ['🃏', '#FEF9C3', '#A16207'], spell: ['🔤', '#F3E8FF', '#7C3AED'] };
 const QUIZ_TYPES = [
   { key: 'w2m', title: 'Từ -> Nghĩa', desc: 'Nhìn từ tiếng Anh, chọn nghĩa đúng', bg: '#BEE3F8', border: '#63B3ED', color: '#2B6CB0' },
   { key: 'context', title: 'Ngữ cảnh', desc: 'Che từ trong ví dụ, chọn đáp án phù hợp với câu', bg: '#FAF5FF', border: '#D6BCFA', color: '#805AD5' },
@@ -58,6 +58,12 @@ const SPECIALS = [
   { key: 'sentence', title: 'Luyện Đặt câu', badge: 'AI', scheme: 'orange', emoji: '✍️', border: '#F6AD55', bg: '#FFFAF0', desc: 'Tự đặt câu với từ, AI chấm điểm và sửa lỗi', max: 10 },
   { key: 'flappy', title: 'Chim Chăm Chỉ', badge: 'ARCADE', scheme: 'cyan', emoji: '🐝', border: '#76E4F7', bg: '#EDFDFD', desc: 'Bay qua ô có từ đúng nghĩa, 5 mạng', min: 2 },
   { key: 'meteor', title: 'Bắn thiên thạch', badge: 'MỚI', scheme: 'purple', emoji: '☄️', border: '#B794F4', bg: '#FAF5FF', desc: 'Gõ từ tiếng Anh để bắn thiên thạch mang nghĩa' },
+  // Dễ chơi cho bé: chỉ cần chạm, không phải gõ chữ
+  { key: 'truefalse', kids: true, title: 'Đúng hay Sai', badge: 'CHẠM', scheme: 'green', emoji: '✅', border: '#68D391', bg: '#F0FFF4', desc: 'Xem từ và nghĩa, bấm ĐÚNG hoặc SAI' },
+  { key: 'listenpick', kids: true, title: 'Nghe và chọn', badge: 'CHẠM', scheme: 'blue', emoji: '🎧', border: '#63B3ED', bg: '#EBF8FF', desc: 'Nghe từ tiếng Anh, chạm vào nghĩa đúng', min: 2 },
+  { key: 'balloon', kids: true, title: 'Bắn bóng bay', badge: 'CHẠM', scheme: 'red', emoji: '🎈', border: '#FC8181', bg: '#FFF5F5', desc: 'Chạm quả bóng có từ đúng trước khi nó bay mất', min: 2 },
+  { key: 'memory', kids: true, title: 'Lật thẻ trí nhớ', badge: 'CHẠM', scheme: 'yellow', emoji: '🃏', border: '#F6E05E', bg: '#FFFFF0', desc: 'Lật 2 thẻ, tìm cặp từ tiếng Anh và nghĩa', min: 2 },
+  { key: 'spell', kids: true, title: 'Xếp chữ cái', badge: 'CHẠM', scheme: 'purple', emoji: '🔤', border: '#B794F4', bg: '#FAF5FF', desc: 'Chạm các ô chữ theo thứ tự để ghép thành từ' },
 ];
 
 function ChoiceModal({ isOpen, onClose, title, children, maxW = '448px' }) {
@@ -356,8 +362,12 @@ export default function Practice() {
       </ChoiceModal>
 
       <ChoiceModal isOpen={modal === 'special'} onClose={() => setModal(null)} title="Đặc biệt" maxW="768px">
-        {SPECIALS.map((g) => (
-          <Flex key={g.key} as="button" type="button" textAlign="left" p="12px" gap="14px" align="center" borderRadius="20px" border="2px solid" borderColor={g.border}
+        {SPECIALS.map((g, gi) => (
+          <Box key={g.key}>
+          {g.kids && !SPECIALS[gi - 1]?.kids && (
+            <Text mt="6px" mb="10px" fontWeight={800} fontSize="16px">🧒 Dễ chơi cho bé, chỉ cần chạm, không phải gõ chữ</Text>
+          )}
+          <Flex w="100%" as="button" type="button" textAlign="left" p="12px" gap="14px" align="center" borderRadius="20px" border="2px solid" borderColor={g.border}
             bg={g.bg} _dark={{ bg: 'whiteAlpha.100' }} _hover={{ transform: 'translateY(-2px)' }} transition="transform .15s"
             onClick={() => launchSpecial(g)} data-testid={`special-${g.key}`}>
             <Flex w={{ base: '56px', md: '84px' }} h={{ base: '56px', md: '84px' }} flexShrink={0} borderRadius="16px" bg="whiteAlpha.900" _dark={{ bg: 'whiteAlpha.200' }}
@@ -370,6 +380,7 @@ export default function Practice() {
               <Text fontSize="13px" color="app.muted" mt="4px">{g.desc} · +{REWARD[g.key]} xu mỗi câu đúng</Text>
             </Box>
           </Flex>
+          </Box>
         ))}
       </ChoiceModal>
     </Box>
